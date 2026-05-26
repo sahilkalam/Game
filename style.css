@@ -1,0 +1,655 @@
+        /* All existing CSS styles remain the same */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+        }
+
+        #gameContainer {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            max-width: 800px;
+            max-height: 1200px;
+            margin: 0 auto;
+        }
+
+        #gameCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            background: linear-gradient(to bottom, #000428, #004e92);
+            touch-action: none;
+        }
+
+        #startScreen, #gameOverScreen, #modeSelectScreen, #shopScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            z-index: 10;
+        }
+
+        #modeSelectScreen, #shopScreen {
+            display: none;
+        }
+
+        #gameOverScreen {
+            display: none;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px #00ffff;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .gameButton {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 198, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .gameButton:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 198, 255, 0.6);
+        }
+
+        .modeButton {
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            background: linear-gradient(45deg, #ff7e5f, #feb47b);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            box-shadow: 0 4px 15px rgba(255, 126, 95, 0.4);
+            transition: all 0.3s ease;
+            width: 250px;
+        }
+
+        .modeButton:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 126, 95, 0.6);
+        }
+
+        .modeButton.survival {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+        }
+
+        .modeButton.bossRush {
+            background: linear-gradient(45deg, #8E2DE2, #4A00E0);
+            box-shadow: 0 4px 15px rgba(138, 45, 226, 0.4);
+        }
+
+        .modeButton.bossRush:hover {
+            box-shadow: 0 6px 20px rgba(138, 45, 226, 0.6);
+        }
+
+        .shopButton {
+            padding: 10px 20px;
+            font-size: 1rem;
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 5px;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.4);
+            transition: all 0.3s ease;
+            width: 180px;
+        }
+
+        .shopButton:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(76, 175, 80, 0.6);
+        }
+
+        .shopButton:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        #score {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 1.5rem;
+            z-index: 5;
+            text-shadow: 0 0 5px #00ffff;
+        }
+
+        #energy {
+            position: absolute;
+            top: 50px;
+            left: 20px;
+            color: gold;
+            font-size: 1.2rem;
+            z-index: 5;
+            text-shadow: 0 0 5px #ffd700;
+        }
+
+        /* NEW: Health Count UI */
+        #health {
+            position: absolute;
+            top: 80px;
+            left: 20px;
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            z-index: 5;
+            text-shadow: 0 0 5px #ff0000;
+        }
+
+        #playerHealthBar {
+            position: absolute;
+            top: 105px;
+            left: 20px;
+            width: 200px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 5px;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        #playerHealthBarFill {
+            height: 100%;
+            background: linear-gradient(to right, #ff0000, #ff6600);
+            border-radius: 4px;
+            width: 100%;
+            transition: width 0.3s ease;
+        }
+
+        #waveProgress {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1.5rem;
+            z-index: 5;
+            text-shadow: 0 0 5px #ffff00;
+        }
+
+        #bossHealth {
+            position: absolute;
+            top: 110px;
+            left: 20px;
+            color: white;
+            font-size: 1.2rem;
+            z-index: 5;
+            text-shadow: 0 0 5px #ff0000;
+            display: none;
+        }
+
+        #bossHealthBar {
+            position: absolute;
+            top: 135px;
+            left: 20px;
+            width: 200px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 5px;
+            z-index: 5;
+            display: none;
+        }
+
+        #bossHealthBarFill {
+            height: 100%;
+            background: linear-gradient(to right, #ff0000, #ff6600);
+            border-radius: 4px;
+            width: 100%;
+            transition: width 0.3s ease;
+        }
+
+        #comboCounter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 1.2rem;
+            z-index: 5;
+            text-shadow: 0 0 5px #ff00ff;
+        }
+
+        #finalScore {
+            font-size: 2rem;
+            margin: 1rem 0;
+            color: #00ffff;
+        }
+
+        #instructions {
+            position: absolute;
+            bottom: 100px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* REMOVED: Sound Toggle Button */
+        /*
+        #soundToggle {
+            position: absolute;
+            top: 20px;
+            right: 80px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 5;
+            transition: all 0.3s;
+        }
+
+        #soundToggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        #soundToggle.muted {
+            opacity: 0.5;
+        }
+        */
+
+        #loadingScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            color: white;
+            z-index: 20;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #00c6ff;
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        #bossWarning {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ff0000;
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff0000;
+            z-index: 15;
+            display: none;
+            animation: warningPulse 1s infinite;
+        }
+
+        @keyframes warningPulse {
+            0% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        #waveNotification {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ffff00;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ffff00;
+            z-index: 15;
+            display: none;
+            animation: wavePulse 2s ease-out;
+        }
+
+        @keyframes wavePulse {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .enemyHealthBar {
+            position: absolute;
+            width: 40px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+            z-index: 4;
+        }
+
+        .enemyHealthBarFill {
+            height: 100%;
+            background: linear-gradient(to right, #00ff00, #ffff00);
+            border-radius: 2px;
+            width: 100%;
+            transition: width 0.2s ease;
+        }
+
+        .powerUp {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            z-index: 4;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        .powerUp.health { background: radial-gradient(circle, #ff0000, #990000); }
+        .powerUp.shield { background: radial-gradient(circle, #00ffff, #0088cc); }
+        .powerUp.doubleDamage { background: radial-gradient(circle, #ffff00, #ff8800); }
+        .powerUp.magnet { background: radial-gradient(circle, #ff00ff, #8800cc); }
+
+        #weaponToggle {
+            position: absolute;
+            bottom: 100px; /* Above ability bar */
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #00ffff;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #00ffff;
+            cursor: pointer;
+            z-index: 5;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        #weaponToggle:hover {
+            transform: scale(1.1);
+            background: rgba(0, 0, 0, 0.7);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+        }
+
+        #weaponToggle:active {
+            transform: scale(0.95);
+        }
+
+        .weaponIcon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        #weaponModeText {
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .keyHint {
+            font-size: 0.6rem;
+            color: #aaa;
+            margin-top: 2px;
+        }
+
+        #abilityBar {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 5;
+            width: 90%;
+            max-width: 300px;
+            justify-content: center;
+        }
+
+        .ability {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            flex: 1;
+            min-width: 0;
+        }
+
+        .ability:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .ability.cooldown {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .abilityIcon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .shopItem {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            width: 80%;
+            max-width: 400px;
+        }
+
+        .shopItemInfo {
+            flex: 1;
+            text-align: left;
+            margin-left: 15px;
+        }
+
+        .shopItemTitle {
+            font-size: 1.2rem;
+            color: #00ffff;
+        }
+
+        .shopItemDesc {
+            font-size: 0.9rem;
+            color: #cccccc;
+        }
+
+        .shopItemLevel {
+            font-size: 0.9rem;
+            color: #ffff00;
+            margin-top: 5px;
+        }
+
+        #playerShield {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid #00ffff;
+            box-shadow: 0 0 20px #00ffff;
+            z-index: 3;
+            display: none;
+            pointer-events: none;
+        }
+
+        #specialEvent {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ff9900;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff9900;
+            z-index: 15;
+            display: none;
+            animation: eventPulse 2s infinite;
+        }
+
+        @keyframes eventPulse {
+            0% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .achievement {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            border-left: 4px solid gold;
+            padding: 10px 15px;
+            border-radius: 5px;
+            color: white;
+            font-size: 0.9rem;
+            z-index: 5;
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%) translateY(-50%); }
+            to { transform: translateX(0) translateY(-50%); }
+        }
+
+        /* NEW: Power Level UI */
+        #powerLevel {
+            position: absolute;
+            top: 80px;
+            right: 20px;
+            color: white;
+            font-size: 1.2rem;
+            z-index: 5;
+            text-shadow: 0 0 5px #ff00ff;
+        }
+
+        #powerBar {
+            position: absolute;
+            top: 105px;
+            right: 20px;
+            width: 200px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 5px;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        #powerBarFill {
+            height: 100%;
+            background: linear-gradient(to right, #00ff00, #ffff00, #ff6600, #ff0000);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 767px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .gameButton, .modeButton {
+                padding: 12px 30px;
+                font-size: 1.2rem;
+            }
+            .ability {
+                width: 50px;
+                height: 50px;
+                font-size: 0.7rem;
+            }
+            .abilityIcon {
+                font-size: 1.2rem;
+            }
+            #abilityBar {
+                width: 95%;
+                max-width: 280px;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .ability {
+                width: 45px;
+                height: 45px;
+                font-size: 0.6rem;
+            }
+            .abilityIcon {
+                font-size: 1rem;
+            }
+            #abilityBar {
+                width: 98%;
+                max-width: 260px;
+                gap: 6px;
+            }
+        }

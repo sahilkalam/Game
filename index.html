@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Galaxy Attack - Enhanced</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        
+        <div id="score">Score: 0</div>
+        <div id="energy">Energy: 0</div>
+        <div id="health">Health: 100</div> <!-- NEW: Health Count UI -->
+        <div id="playerHealthBar">
+            <div id="playerHealthBarFill"></div>
+        </div>
+        <div id="powerLevel">Power: 0/15</div>
+        <div id="powerBar">
+            <div id="powerBarFill"></div>
+        </div>
+        <div id="waveProgress">Wave: 1/50</div>
+        <div id="comboCounter">Combo: 1x</div>
+        <div id="bossHealth">BOSS HEALTH</div>
+        <div id="bossHealthBar">
+            <div id="bossHealthBarFill"></div>
+        </div>
+        <!-- REMOVED: Sound Toggle Button -->
+        <div id="bossWarning">WARNING: BOSS APPROACHING!</div>
+        <div id="waveNotification">WAVE 1</div>
+        <div id="specialEvent"></div>
+        <div id="playerShield"></div>
+        <div class="achievement" id="achievementPopup"></div>
+        
+        <div id="weaponToggle">
+            <div class="weaponIcon">⚔️</div>
+            <div id="weaponModeText">SPREAD</div>
+            <div class="keyHint">[X]</div>
+        </div>
+
+        <div id="abilityBar">
+            <div class="ability" id="empBlast">
+                <div class="abilityIcon">⚡</div>
+                <div>EMP</div>
+            </div>
+            <div class="ability" id="megaMissile">
+                <div class="abilityIcon">🚀</div>
+                <div>MISSILE</div>
+            </div>
+            <div class="ability" id="timeSlow">
+                <div class="abilityIcon">⏱️</div>
+                <div>SLOW TIME</div>
+            </div>
+        </div>
+        
+        <div id="loadingScreen">
+            <div class="loader"></div>
+            <p>Loading Game Assets...</p>
+        </div>
+        
+        <div id="modeSelectScreen">
+            <h1>Galaxy Attack</h1>
+            <button class="modeButton" id="classicMode">Classic Mode</button>
+            <button class="modeButton survival" id="survivalMode">50-Wave Survival</button>
+            <button class="modeButton bossRush" id="bossRushMode">Boss Rush</button>
+            <div id="instructions">
+                <p>Desktop: Use arrow keys to move</p>
+                <p>Mobile: Drag spaceship anywhere on screen</p>
+                <p>Auto-fire enabled - just focus on dodging!</p>
+            </div>
+        </div>
+        
+        <div id="shopScreen">
+            <h1>Upgrade Station</h1>
+            <div id="shopEnergy">Energy: 0</div>
+            
+            <div class="shopItem">
+                <div class="shopButton" id="upgradeWeapon">Upgrade</div>
+                <div class="shopItemInfo">
+                    <div class="shopItemTitle">Weapon Power</div>
+                    <div class="shopItemDesc">Increase laser damage</div>
+                    <div class="shopItemLevel">Level: 1</div>
+                </div>
+            </div>
+            
+            <div class="shopItem">
+                <div class="shopButton" id="upgradeFireRate">Upgrade</div>
+                <div class="shopItemInfo">
+                    <div class="shopItemTitle">Fire Rate</div>
+                    <div class="shopItemDesc">Shoot faster</div>
+                    <div class="shopItemLevel">Level: 1</div>
+                </div>
+            </div>
+            
+            <div class="shopItem">
+                <div class="shopButton" id="upgradeShield">Upgrade</div>
+                <div class="shopItemInfo">
+                    <div class="shopItemTitle">Shield Capacity</div>
+                    <div class="shopItemDesc">Stronger shields</div>
+                    <div class="shopItemLevel">Level: 1</div>
+                </div>
+            </div>
+            
+            <div class="shopItem">
+                <div class="shopButton" id="upgradeSpeed">Upgrade</div>
+                <div class="shopItemInfo">
+                    <div class="shopItemTitle">Ship Speed</div>
+                    <div class="shopItemDesc">Move faster</div>
+                    <div class="shopItemLevel">Level: 1</div>
+                </div>
+            </div>
+            
+            <div class="shopItem">
+                <div class="shopButton" id="upgradeCooldown">Upgrade</div>
+                <div class="shopItemInfo">
+                    <div class="shopItemTitle">Ability Cooldown</div>
+                    <div class="shopItemDesc">Faster ability recharge</div>
+                    <div class="shopItemLevel">Level: 1</div>
+                </div>
+            </div>
+            
+            <button class="gameButton" id="continueButton">Continue</button>
+        </div>
+        
+        <div id="startScreen" style="display: none;">
+            <h1>Galaxy Attack</h1>
+            <button class="gameButton" id="startButton">Play</button>
+            <div id="instructions">
+                <p>Desktop: Use arrow keys to move</p>
+                <p>Mobile: Drag spaceship anywhere on screen</p>
+                <p>Auto-fire enabled - just focus on dodging!</p>
+            </div>
+        </div>
+        
+        <div id="gameOverScreen">
+            <h1>Game Over</h1>
+            <div id="finalScore">Score: 0</div>
+            <div id="waveReached">Wave: 1</div>
+            <div id="achievementsEarned">Achievements: 0</div>
+            <button class="gameButton" id="restartButton">Restart</button>
+            <button class="gameButton" id="modeSelectButton">Mode Select</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
